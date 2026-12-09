@@ -37,6 +37,7 @@ uv pip install --python .venv/bin/python sudachipy sudachidict_core datasets
 4. セル 4 で LoRA 学習を実行します（プロンプト部 `\uee01` までは損失マスク `-100`）。
 5. セル **5A（GPU 版）** または **5B（CPU 版）** で LoRA を元モデルへ結合し、`F16` / `Q8_0` GGUF を生成します（`jinen-v2-small` 固有の `head_dim = 64` と 32,003 語彙メタデータも自動整合します）。
 6. セル 6 で `jinen-v2-small-custom-Q8_0.gguf`（必要に応じて `F16` や単体 LoRA も）をダウンロードします。
+7. （任意）セル 7 で GGUF の `tokenizer.ggml.*` メタデータから `tokenizer.json` を再構成・ダウンロードできます（`tokenizer.json` 救済や Hugging Face 配布時に使用）。
 
 ### Colab パラメータ一覧（セル 3）
 
