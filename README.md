@@ -43,8 +43,11 @@ uv pip install --python .venv/bin/python sudachipy sudachidict_core datasets
 
 | パラメータ | 既定値 | 説明・調整の目安 |
 | --- | --- | --- |
-| `BASE_REPO` | `togatogah/jinen-v2-small.gguf` | ベースモデルの Hugging Face リポジトリ。 |
-| `GGUF_FILE` | `jinen-v2-small-f16.gguf` | ベースとする F16 GGUF ファイル名（大文字・小文字に注意）。 |
+| `MODEL_SOURCE` | `huggingface` | 学習元モデルの取得先を `huggingface` / `google_drive` / `local_upload` から選択します。 |
+| `BASE_REPO` | `togatogah/jinen-v2-small.gguf` | `MODEL_SOURCE = "huggingface"` 時のベースモデル Hugging Face リポジトリ。 |
+| `GGUF_FILE` | `jinen-v2-small-f16.gguf` | `MODEL_SOURCE = "huggingface"` 時の F16 GGUF ファイル名（大文字・小文字に注意）。 |
+| `DRIVE_GGUF_PATH` | `/content/drive/MyDrive/karukan_models/jinen-v2-small-f16.gguf` | `MODEL_SOURCE = "google_drive"` 時の Drive 上の GGUF パス。 |
+| `DRIVE_TOKENIZER_PATH` | `""` | `MODEL_SOURCE = "google_drive"` 時の `tokenizer.json` パス。空欄時は GGUF と同じフォルダを探し、無ければ GGUF メタデータから自動再構成します。 |
 | `EPOCHS` | `1.0` | 学習エポック数。過学習で一般文が崩れる場合は `0.5〜1.0`、効きが弱い場合は `1.5〜2.0` を試します。 |
 | `LEARNING_RATE` | `5e-5` | 学習率。一般文を保ちつつ弱点だけ直すには `3e-5〜5e-5` が安定。強く寄せたい場合は `1e-4` 前後。 |
 | `LORA_R` | `16` | LoRA のランク。小さいほど一般変換を壊しにくく（`8`）、大きいほど表現力が増します（`16〜32`）。 |
